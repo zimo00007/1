@@ -1,0 +1,13 @@
+{
+  "name": "Daylist",
+  "terminals": [
+    {
+      "name": "web",
+      "command": "python3 -m http.server 8000",
+      "description": "Serves the static Daylist site (index.html, styles.css, script.js) at http://localhost:8000"
+    }
+  ],
+  "ports": [
+    { "name": "web server", "port": 8000 }
+  ]
+}
