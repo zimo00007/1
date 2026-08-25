@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Daylist — a tiny, dependency-free daily task list you can run anywhere." />
+  <title>Daylist — a tiny daily task list</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☀️</text></svg>" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Daylist home">
+        <span class="brand-mark" aria-hidden="true">☀️</span>
+        <span class="brand-name">Daylist</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#tasks">Tasks</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
+        <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+        <span class="theme-toggle-label">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container">
+        <h1>Plan your day in seconds.</h1>
+        <p class="hero-sub">
+          Daylist is a tiny task list that lives entirely in your browser.
+          No accounts, no servers, no tracking — your tasks are saved locally.
+        </p>
+        <a class="button button-primary" href="#tasks">Add your first task</a>
+      </div>
+    </section>
+
+    <section class="tasks" id="tasks" aria-labelledby="tasks-heading">
+      <div class="container">
+        <h2 id="tasks-heading">Today's tasks</h2>
+
+        <form id="task-form" class="task-form">
+          <label class="visually-hidden" for="task-input">New task</label>
+          <input
+            id="task-input"
+            name="task"
+            type="text"
+            placeholder="e.g. Water the plants"
+            autocomplete="off"
+            maxlength="120"
+            required
+          />
+          <button class="button button-primary" type="submit">Add</button>
+        </form>
+
+        <div class="task-meta">
+          <p id="task-count" role="status" aria-live="polite">0 tasks</p>
+          <button id="clear-done" class="button button-ghost" type="button" hidden>
+            Clear completed
+          </button>
+        </div>
+
+        <ul id="task-list" class="task-list" aria-label="Task list"></ul>
+        <p id="empty-state" class="empty-state">Nothing here yet — add a task above to get started.</p>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <h2 id="about-heading">About this page</h2>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Zero dependencies</h3>
+            <p>Plain HTML, CSS, and JavaScript. Open the file or serve the folder — that's it.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Private by design</h3>
+            <p>Tasks and your theme choice are stored in <code>localStorage</code>, never sent anywhere.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Accessible</h3>
+            <p>Semantic landmarks, keyboard-friendly controls, visible focus, and live status updates.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built as a minimal static-site demo. View the source — it's all right here.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
